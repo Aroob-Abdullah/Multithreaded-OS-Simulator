@@ -11,8 +11,9 @@
 displayMode: compact
 config:
   gantt:
+    useWidth: 700
     leftPadding: 95
-    rightPadding: 140
+    rightPadding: 150
     barHeight: 24
     barGap: 8
     fontSize: 13
