@@ -12,6 +12,7 @@ displayMode: compact
 config:
   gantt:
     leftPadding: 95
+    rightPadding: 140
     barHeight: 24
     barGap: 8
     fontSize: 13
@@ -90,11 +91,10 @@ It depends on what matters. Averages over 300 random workloads of 8 jobs each:
 Every simulated millisecond follows the same order. Semaphores hand the turn from one thread to the next, so two threads never touch the queues at the same time.
 
 ```mermaid
-flowchart LR
-    A["<b>Main thread</b><br/>Finish the process<br/>and free its memory"] --> B["<b>Thread 2: long-term</b><br/>Admit jobs<br/>while they fit"]
-    B --> C["<b>Thread 3: medium-term</b><br/>Swap out above 90%<br/>Swap in below 70%"]
-    C --> D["<b>Main thread</b><br/>Run the CPU<br/>for 1 ms"]
-    D -->|next ms| A
+flowchart TB
+    B["<b>Thread 2</b><br/>Long-term: admit jobs<br/>while they fit"] --> C["<b>Thread 3</b><br/>Medium-term: swap out<br/>above 90%, in below 70%"]
+    C --> D["<b>Main thread</b><br/>Run the CPU for 1 ms,<br/>then free the memory<br/>of a finished job"]
+    D -->|next ms| B
 ```
 
 Thread 1 reads and validates the job file before the clock starts.
